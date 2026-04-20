@@ -6,6 +6,7 @@
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Expertise } from './components/Expertise';
+import { ExperienceDetailed } from './components/ExperienceDetailed';
 import { SkillsEducation } from './components/SkillsEducation';
 import { Projects } from './components/Projects';
 import { Blog } from './components/Blog';
@@ -22,6 +23,7 @@ export default function App() {
       <main>
         <Hero />
         <Expertise />
+        <ExperienceDetailed />
         <SkillsEducation />
         <Projects />
         <Blog />

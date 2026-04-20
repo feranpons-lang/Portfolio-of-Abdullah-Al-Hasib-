@@ -32,7 +32,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "0",
     title: "Humble Skill",
-    description: "A high-performance microjob marketplace connecting skilled professionals with targeted digital tasks.",
+    description: "High-performance microjob marketplace connecting skilled professionals with targeted digital tasks through real-time matching.",
     category: "Microjob Platform",
     image: "https://picsum.photos/seed/freelance-marketplace-app/800/600",
     link: "https://humbleskill.work"
@@ -40,7 +40,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "1",
     title: "E-Commerce Platform",
-    description: "A modern shopping experience with real-time inventory and seamless payments.",
+    description: "Scalable shopping experience featuring real-time inventory synchronization and seamless Stripe payment integration.",
     category: "Full Stack",
     image: "https://picsum.photos/seed/shop/800/600",
     link: "#"
@@ -48,7 +48,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "2",
     title: "Portfolio Architect",
-    description: "Next-gen portfolio builder for creative professionals.",
+    description: "Next-gen React-based portfolio builder with dynamic theme customization and SEO-optimized architecture.",
     category: "Web App",
     image: "https://picsum.photos/seed/arch/800/600",
     link: "#"
@@ -56,7 +56,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "3",
     title: "Health Metrics Dashboard",
-    description: "Visualizing complex patient data for healthcare providers.",
+    description: "Advanced data visualization suite transforming complex patient metrics into actionable healthcare insights.",
     category: "Data Viz",
     image: "https://picsum.photos/seed/health/800/600",
     link: "#"
@@ -64,7 +64,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "4",
     title: "Eco-Tracker",
-    description: "Mobile-first application tracking carbon footprint in real-time.",
+    description: "Mobile-first carbon footprint tracker featuring real-time analytics and interactive community progress tracking.",
     category: "Mobile",
     image: "https://picsum.photos/seed/eco/800/600",
     link: "#"
@@ -72,7 +72,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "5",
     title: "AI Image Generator",
-    description: "Leveraging neural networks to create unique digital art.",
+    description: "AI-powered creative engine leveraging neural networks to generate unique high-fidelity digital artwork.",
     category: "AI/ML",
     image: "https://picsum.photos/seed/ai/800/600",
     link: "#"
@@ -80,7 +80,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: "6",
     title: "Crypto Wallet",
-    description: "Secure and intuitive interface for managing digital assets.",
+    description: "Secure Web3 interface for intuitive digital asset management with integrated real-time market telemetry.",
     category: "Web3",
     image: "https://picsum.photos/seed/crypto/800/600",
     link: "#"

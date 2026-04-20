@@ -7,9 +7,9 @@ export function SkillsEducation() {
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20">
         <div>
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="mb-12 glass p-10 rounded-[2.5rem]"
           >
             <h2 className="text-3xl font-display font-black mb-10">Technical Mastery</h2>
@@ -24,7 +24,7 @@ export function SkillsEducation() {
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
+                      viewport={{ once: false }}
                       transition={{ duration: 1, delay: i * 0.1 }}
                       className="h-full bg-linear-to-r from-blue-500 to-purple-400 rounded-full"
                     />
@@ -37,9 +37,9 @@ export function SkillsEducation() {
 
         <div>
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="mb-12 glass p-10 rounded-[2.5rem]"
           >
             <h2 className="text-3xl font-display font-black mb-10">Background</h2>
@@ -49,9 +49,9 @@ export function SkillsEducation() {
               {EDUCATION_DATA.map((edu, i) => (
                 <motion.div 
                   key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  initial={{ opacity: 0, y: 30, x: 20 }}
+                  whileInView={{ opacity: 1, y: 0, x: 0 }}
+                  viewport={{ once: false }}
                   transition={{ delay: i * 0.2 }}
                   className="pl-8 relative"
                 >

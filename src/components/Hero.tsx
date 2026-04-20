@@ -20,13 +20,13 @@ export function Hero() {
             Available for work
           </motion.div>
           
-          <h1 className="text-7xl md:text-8xl font-display font-extrabold leading-[0.9] tracking-tight mb-2">
-            Creative<br />
-            <span className="text-gradient">Developer</span>
+          <h1 className="text-5xl md:text-8xl font-display font-extrabold leading-[0.9] tracking-tight mb-2">
+            Abdullah <br />
+            <span className="text-gradient">Al Hasib</span>
           </h1>
           
           <p className="text-lg text-white/70 max-w-sm leading-relaxed">
-            Crafting high-performance digital experiences through minimalist design and modern engineering solutions.
+            I am a Creative Developer crafting high-performance digital experiences through minimalist design and modern engineering solutions.
           </p>
 
           <div className="flex flex-wrap gap-4 mt-4 mb-2">
@@ -68,9 +68,10 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          initial={{ opacity: 0, scale: 0.8, filter: 'blur(20px)' }}
+          whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+          viewport={{ once: false }}
+          transition={{ duration: 1.2, ease: "easeOut", delay: 0.3 }}
           className="relative hidden md:block"
         >
           <div className="relative aspect-square max-w-md mx-auto">
@@ -78,13 +79,18 @@ export function Hero() {
             <div className="absolute -top-10 -right-10 w-32 h-32 border border-brand/20 rounded-full animate-[spin_10s_linear_infinite]" />
             <div className="absolute -bottom-10 -left-10 w-40 h-40 border border-brand/10 rounded-2xl animate-[spin_15s_linear_infinite_reverse]" />
             
-            <div className="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <div className="relative z-10 w-full h-full rounded-3xl overflow-hidden border border-white/10 shadow-2xl group">
               <img 
-                src="https://picsum.photos/seed/developer/800/800" 
+                src="/hasib-avatar.jpg" 
                 alt="Abdullah Al Hasib"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.src = "https://api.dicebear.com/7.x/avataaars/png?seed=Abdullah_Hasib&beardProbability=100&facialHair=beardMajestic&facialHairColor=2c1b18&top=shortHair&topColor=2c1b18&clothing=shirtVNeck&clothesColor=91223a&backgroundColor=0f172a";
+                }}
                 referrerPolicy="no-referrer"
               />
+              <div className="absolute inset-0 bg-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
             </div>
 
             {/* Stats Overlay */}

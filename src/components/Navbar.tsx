@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X, Terminal, Sun, Moon } from 'lucide-react';
 
 const navItems = [
   { name: 'About', href: '#about' },
@@ -12,16 +12,46 @@ const navItems = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [isLight, setIsLight] = React.useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light') {
+        document.documentElement.classList.add('light');
+        return true;
+      }
+    }
+    return false;
+  });
+
+  const toggleTheme = () => {
+    const newTheme = !isLight;
+    setIsLight(newTheme);
+    if (newTheme) {
+      document.documentElement.classList.add('light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.classList.remove('light');
+      localStorage.setItem('theme', 'dark');
+    }
+  };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
+    
     if (element) {
+      // Calculate more precise position using getBoundingClientRect
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
       window.scrollTo({
-        top: element.offsetTop - 80,
+        top: offsetPosition,
         behavior: 'smooth'
       });
+      
+      // Close mobile menu if open
       setIsOpen(false);
     }
   };
@@ -37,12 +67,19 @@ export function Navbar() {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tighter"
+          className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tighter transition-colors"
         >
-          <span className="text-white">HASIB</span><span className="text-blue-400">.</span>
+          <span className={isLight ? "text-slate-900" : "text-white"}>HASIB</span><span className="text-blue-400">.</span>
         </motion.a>
 
         <div className="hidden md:flex items-center gap-4">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full glass hover:bg-white/10 transition-colors"
+            aria-label="Toggle theme"
+          >
+            {isLight ? <Moon className="w-5 h-5 text-slate-900" /> : <Sun className="w-5 h-5 text-white" />}
+          </button>
           <div className="glass px-8 py-2 rounded-full flex gap-10 text-sm font-medium">
             {navItems.map((item, i) => (
               <motion.a
@@ -52,7 +89,7 @@ export function Navbar() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: i * 0.1 }}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-white/60 hover:text-white transition-colors"
+                className={`${isLight ? 'text-slate-900/60 hover:text-slate-900' : 'text-white/60 hover:text-white'} transition-colors`}
               >
                 {item.name}
               </motion.a>
@@ -63,18 +100,27 @@ export function Navbar() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             onClick={(e) => handleNavClick(e, '#contact')}
-            className="px-8 py-2 rounded-full bg-white text-black text-sm font-bold hover:bg-blue-100 transition-colors"
+            className={`px-8 py-2.5 rounded-full ${isLight ? 'bg-slate-900 text-white' : 'bg-white text-black'} text-[10px] font-black uppercase tracking-[0.2em] hover:opacity-90 transition-all hover:scale-105 active:scale-95 shadow-lg`}
           >
             Hire Me
           </motion.a>
         </div>
 
-        <button 
-          className="md:hidden text-neutral-400 hover:text-white transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-full glass"
+            aria-label="Toggle theme"
+          >
+            {isLight ? <Moon className="w-5 h-5 text-slate-900" /> : <Sun className="w-5 h-5 text-white" />}
+          </button>
+          <button 
+            className="text-neutral-400 hover:text-white transition-colors"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -91,7 +137,7 @@ export function Navbar() {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="text-xl font-bold text-white/60 hover:text-white transition-colors uppercase tracking-tight"
+                  className={`text-xl font-bold uppercase tracking-tight transition-colors ${isLight ? 'text-slate-900/60 hover:text-slate-900' : 'text-white/60 hover:text-white'}`}
                 >
                   {item.name}
                 </a>
@@ -99,7 +145,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="mt-4 w-full py-4 rounded-full bg-white text-black font-black text-center uppercase tracking-widest text-sm"
+                className={`mt-4 w-full py-4 rounded-full font-black text-center uppercase tracking-widest text-sm transition-all ${isLight ? 'bg-slate-900 text-white' : 'bg-white text-black'}`}
               >
                 Hire Me
               </a>

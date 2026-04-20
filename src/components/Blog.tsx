@@ -7,9 +7,9 @@ export function Blog() {
     <section id="blog" className="py-24">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
           className="mb-16"
         >
           <p className="text-blue-400 font-bold uppercase tracking-widest text-xs mb-3">Insights</p>
@@ -20,9 +20,9 @@ export function Blog() {
           {BLOG_DATA.map((post, i) => (
             <motion.article
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              initial={{ opacity: 0, y: 30, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.1 }}
               transition={{ delay: i * 0.1 }}
               className="p-10 rounded-[2.5rem] glass border border-white/5 hover:border-blue-400/30 transition-all group"
             >

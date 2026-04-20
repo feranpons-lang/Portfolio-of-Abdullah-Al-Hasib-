@@ -47,9 +47,9 @@ export function Contact() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-12 gap-16 items-start">
           <motion.div 
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -60 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="lg:col-span-4"
           >
             <h2 className="text-4xl md:text-5xl font-display font-extrabold mb-6">Let's build something <br /><span className="text-gradient">together</span></h2>
@@ -64,9 +64,9 @@ export function Contact() {
               ].map((item, i) => (
                 <motion.div 
                   key={i} 
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: false }}
                   transition={{ delay: i * 0.1 }}
                   className="flex items-center gap-5 group"
                 >
@@ -83,9 +83,9 @@ export function Contact() {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 60 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="lg:col-span-8 glass p-8 md:p-16 rounded-[4rem] border border-white/5 shadow-2xl relative overflow-hidden"
           >
             <AnimatePresence>
